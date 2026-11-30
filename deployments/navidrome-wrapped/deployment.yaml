@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wrapped
+  namespace: wrapped
+  labels:
+    app: wrapped
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wrapped
+  template:
+    metadata:
+      labels:
+        app: wrapped
+    spec:
+      containers:
+        - name: wrapped-server
+          image: ghcr.io/bencegyurus/navidrome-wrapped:1.0.0 # {"$imagepolicy": "flux-system:wrapped-image"}
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wrapped-service
+  namespace: wrapped
+spec:
+  selector:
+    app: wrapped
+  ports:
+    - name: wrapped-port
+      port: 80
+      targetPort: 8080
