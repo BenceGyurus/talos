@@ -8,7 +8,7 @@ spec:
   retryInterval: 2m
   timeout: 3m
   prune: true
-  path: ./deployments/test
+  path: ./deployments/navidrome-wrapped
   sourceRef:
     kind: GitRepository
     name: flux-system
