@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: wrapped-server
-          image: ghcr.io/bencegyurus/navidrome-wrapped:1.0.0 # {"$imagepolicy": "flux-system:wrapped-image"}
+          image: ghcr.io/bencegyurus/navidrome-wrapped:1.1.0 # {"$imagepolicy": "flux-system:wrapped-image"}
           ports:
             - containerPort: 8080
 ---
